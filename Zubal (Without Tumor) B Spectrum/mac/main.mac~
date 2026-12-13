@@ -1,0 +1,90 @@
+
+#=====================================================
+# VERBOSE and VISUALISATION
+#=====================================================
+
+/control/execute  verbose.mac
+
+
+# to use the visualisation :
+#   - uncomment the following line
+#   - use Gate --qt
+#   - in the interface, type /control/execute    main.mac
+
+
+#/control/execute      vis.mac
+
+/vis/disable
+
+#=====================================================
+# GEOMETRY
+#=====================================================
+
+/gate/geometry/setMaterialDatabase           ../data/GateMaterials.db
+/gate/geometry/setMaterialDatabase           ../data/Materials.xml
+
+
+
+
+# WORLD
+/gate/world/setMaterial                      Air
+/gate/world/geometry/setXLength              1 m
+/gate/world/geometry/setYLength              1 m
+/gate/world/geometry/setZLength              2 m
+
+#=========================================================
+# PHANTOM
+#=========================================================
+
+/control/execute   phantom.mac
+
+
+########################
+###########  physics    
+########################
+
+/gate/physics/addPhysicsList    emlivermore
+
+#=====================================================
+# INITIALISATION
+#=====================================================
+
+/gate/run/initialize
+
+########################
+####    source
+########################
+
+/control/execute  source.mac
+
+########################
+
+#=====================================================
+#  DATA OUTPUT   
+#=====================================================
+/gate/zubal/attachVoxelPhantomSD
+/gate/zubal/addOutput doseOutput
+/gate/output/doseOutput/saveUncertainty                      true
+/gate/output/doseOutput/setFileName                          ../output/zubal.bin
+
+#/gate/output/allowNoOutput
+
+#####################################################33
+#### for 100000000 disintegration
+
+
+/gate/application/setTotalNumberOfPrimaries 100000000
+
+
+/gate/run/initialize
+/gate/application/start
+/gate/application/startDAQ
+
+
+
+
+
+
+
+
+

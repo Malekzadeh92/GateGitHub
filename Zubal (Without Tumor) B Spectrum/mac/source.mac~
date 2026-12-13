@@ -1,0 +1,129 @@
+
+############################
+#   voxelized source phantom
+############################
+
+/gate/source/addSource   mono_el voxel
+/gate/source/mono_el/reader/insert                                   interfile                     
+/gate/source/mono_el/interfileReader/translator/insert               range
+/gate/source/mono_el/interfileReader/rangeTranslator/readTable       ../data/source-activity.dat
+/gate/source/mono_el/interfileReader/rangeTranslator/describe        1
+/gate/source/mono_el/interfileReader/readFile                        ../data/ZubalHeader.h33
+/gate/source/mono_el/setPosition                                     -0.3552 -0.1776 -0.9213  m
+/gate/source/mono_el/gps/particle                                    e-
+/gate/source/mono_el/gps/energytype                                  User
+/gate/source/mono_el/gps/hist/type                                   energy
+/gate/source/mono_el/gps/confine                                     NULL
+/gate/source/mono_el/gps/angtype                                     iso
+/gate/source/mono_el/setIntensity                                    1.000E+00
+
+/gate/source/mono_el/dump 1
+
+
+/gate/source/list
+
+		
+
+
+
+
+
+/gate/source/mono_el/gps/histpoint	1.00E-04	5.704999924
+/gate/source/mono_el/gps/histpoint	0.00011 	5.703999996
+/gate/source/mono_el/gps/histpoint	0.00012 	5.703999996
+/gate/source/mono_el/gps/histpoint	0.00013 	5.703999996
+/gate/source/mono_el/gps/histpoint	0.00014 	5.703999996
+/gate/source/mono_el/gps/histpoint	0.00015 	5.703000069
+/gate/source/mono_el/gps/histpoint	0.00016 	5.703000069
+/gate/source/mono_el/gps/histpoint	0.00018 	5.703000069
+/gate/source/mono_el/gps/histpoint	0.0002  	5.702000141
+/gate/source/mono_el/gps/histpoint	0.00022 	5.702000141
+/gate/source/mono_el/gps/histpoint	0.00024 	5.701000214
+/gate/source/mono_el/gps/histpoint	0.00026 	5.701000214
+/gate/source/mono_el/gps/histpoint	0.00028  	5.699999809
+/gate/source/mono_el/gps/histpoint	0.0003  	5.699999809
+/gate/source/mono_el/gps/histpoint	0.00032 	5.698999882
+/gate/source/mono_el/gps/histpoint	0.00036 	5.697999954
+/gate/source/mono_el/gps/histpoint	0.0004  	5.697000027
+/gate/source/mono_el/gps/histpoint	0.00045 	5.696000099
+/gate/source/mono_el/gps/histpoint	0.0005  	5.693999767
+/gate/source/mono_el/gps/histpoint	0.00055 	5.69299984
+/gate/source/mono_el/gps/histpoint	0.0006  	5.691999912
+/gate/source/mono_el/gps/histpoint	0.00065 	5.690999985
+/gate/source/mono_el/gps/histpoint	0.0007  	5.68900013
+/gate/source/mono_el/gps/histpoint	0.00075  	5.688000202
+/gate/source/mono_el/gps/histpoint	0.0008  	5.686999798
+/gate/source/mono_el/gps/histpoint	0.00085  	5.684999943
+/gate/source/mono_el/gps/histpoint	0.0009  	5.684000015
+/gate/source/mono_el/gps/histpoint	0.001   	5.68200016
+/gate/source/mono_el/gps/histpoint	0.0011  	5.678999901
+/gate/source/mono_el/gps/histpoint	0.0012  	5.676000118
+/gate/source/mono_el/gps/histpoint	0.0013  	5.673999786
+/gate/source/mono_el/gps/histpoint	0.0014  	5.671000004
+/gate/source/mono_el/gps/histpoint	0.0015  	5.669000149
+/gate/source/mono_el/gps/histpoint	0.0016  	5.665999889
+/gate/source/mono_el/gps/histpoint	0.0018  	5.660999775
+/gate/source/mono_el/gps/histpoint	0.002   	5.656000137
+/gate/source/mono_el/gps/histpoint	0.0022  	5.651000023
+/gate/source/mono_el/gps/histpoint	0.0024  	5.645999908
+/gate/source/mono_el/gps/histpoint	0.0026  	5.640999794
+/gate/source/mono_el/gps/histpoint	0.0028  	5.636000156
+/gate/source/mono_el/gps/histpoint	0.003   	5.630000114
+/gate/source/mono_el/gps/histpoint	0.0032  	5.625
+/gate/source/mono_el/gps/histpoint	0.0036  	5.614999771
+/gate/source/mono_el/gps/histpoint	0.004   	5.605000019
+/gate/source/mono_el/gps/histpoint	0.0045  	5.592000008
+/gate/source/mono_el/gps/histpoint	0.005   	5.578999996
+/gate/source/mono_el/gps/histpoint	0.0055  	5.565999985
+/gate/source/mono_el/gps/histpoint	0.006   	5.553999901
+/gate/source/mono_el/gps/histpoint	0.0065  	5.540999889
+/gate/source/mono_el/gps/histpoint	0.007   	5.527999878
+/gate/source/mono_el/gps/histpoint	0.0075  	5.514999866
+/gate/source/mono_el/gps/histpoint	0.008   	5.502999783
+/gate/source/mono_el/gps/histpoint	0.0085  	5.489999771
+/gate/source/mono_el/gps/histpoint	0.009   	5.477000237
+/gate/source/mono_el/gps/histpoint	0.01    	5.452000141
+/gate/source/mono_el/gps/histpoint	0.011   	5.426000118
+/gate/source/mono_el/gps/histpoint	0.012   	5.401000023
+/gate/source/mono_el/gps/histpoint	0.013   	5.375
+/gate/source/mono_el/gps/histpoint	0.014   	5.356999874
+/gate/source/mono_el/gps/histpoint	0.015   	5.337999821
+/gate/source/mono_el/gps/histpoint	0.016000001	5.318999767
+/gate/source/mono_el/gps/histpoint	0.017999999	5.28000021
+/gate/source/mono_el/gps/histpoint	0.02    	5.239999771
+/gate/source/mono_el/gps/histpoint	0.022   	5.201000214
+/gate/source/mono_el/gps/histpoint	0.024   	5.160999775
+/gate/source/mono_el/gps/histpoint	0.026000001	5.122000217
+/gate/source/mono_el/gps/histpoint	0.028000001	5.081999779
+/gate/source/mono_el/gps/histpoint	0.029999999	5.041999817
+/gate/source/mono_el/gps/histpoint	0.032000002	5.001999855
+/gate/source/mono_el/gps/histpoint	0.035999998	4.921999931
+/gate/source/mono_el/gps/histpoint	0.039999999	4.84100008
+/gate/source/mono_el/gps/histpoint	0.045000002	4.738999844
+/gate/source/mono_el/gps/histpoint	0.050000001	4.638000011
+/gate/source/mono_el/gps/histpoint	0.055   	4.535999775
+/gate/source/mono_el/gps/histpoint	0.059999999	4.434000015
+/gate/source/mono_el/gps/histpoint	0.064999998	4.333000183
+/gate/source/mono_el/gps/histpoint	0.07    	4.231999874
+/gate/source/mono_el/gps/histpoint	0.075000003	4.131000042
+/gate/source/mono_el/gps/histpoint	0.079999998	4.031000137
+/gate/source/mono_el/gps/histpoint	0.085000001	3.931999922
+/gate/source/mono_el/gps/histpoint	0.090000004	3.834000111
+/gate/source/mono_el/gps/histpoint	0.100000001	3.64199996
+/gate/source/mono_el/gps/histpoint	0.109999999	3.45600009
+/gate/source/mono_el/gps/histpoint	0.119999997	3.276000023
+/gate/source/mono_el/gps/histpoint	0.129999995	3.105999947
+/gate/source/mono_el/gps/histpoint	0.140000001	2.946000099
+/gate/source/mono_el/gps/histpoint	0.150000006	2.796999931
+/gate/source/mono_el/gps/histpoint	0.159999996	2.661000013
+/gate/source/mono_el/gps/histpoint	0.180000007	2.433000088
+/gate/source/mono_el/gps/histpoint	0.200000003	2.22300005
+/gate/source/mono_el/gps/histpoint	0.219999999	2.009000063
+/gate/source/mono_el/gps/histpoint	0.239999995	1.792999983
+/gate/source/mono_el/gps/histpoint	0.25999999	1.577999949
+/gate/source/mono_el/gps/histpoint	0.280000001	1.366999984
+/gate/source/mono_el/gps/histpoint	0.300000012	1.161000013
+/gate/source/mono_el/gps/histpoint	0.319999993	0.964299977
+/gate/source/mono_el/gps/histpoint	0.360000014	0.610199988
+/gate/source/mono_el/gps/histpoint	0.400000006	0.328500003
+/gate/source/mono_el/gps/histpoint	0.449999988	0.085840002

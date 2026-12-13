@@ -1,0 +1,13 @@
+/gate/world/daughters/name                              zubal 
+/gate/world/daughters/insert                            regularMatrix 
+/gate/zubal/geometry/insertReader                       interfile 
+/gate/zubal/interfileReader/insertTranslator            range 
+/gate/zubal/interfileReader/rangeTranslator/readTable   ../data/range.dat
+/gate/zubal/interfileReader/rangeTranslator/describe    1 
+/gate/zubal/interfileReader/readFile                    ../data/ZubalHeader.h33
+/gate/zubal/placement/setTranslation                    0. 0. 0. cm
+/gate/zubal/placement/setRotationAxis                   1 0 0
+/gate/zubal/placement/setRotationAngle                  90 deg
+/gate/zubal/vis/forceWireframe 
+/gate/zubal/attachVoxelPhantomSD
+

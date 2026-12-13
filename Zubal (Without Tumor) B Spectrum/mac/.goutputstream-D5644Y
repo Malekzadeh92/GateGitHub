@@ -1,0 +1,56 @@
+
+#=====================================================
+# VERBOSE and VISUALISATION
+#=====================================================
+
+/control/execute  verbose.mac
+
+
+# to use the visualisation :
+#   - uncomment the following line
+#   - use Gate --qt
+#   - in the interface, type /control/execute    main.mac
+
+
+/control/execute      vis.mac
+
+
+#=====================================================
+# GEOMETRY
+#=====================================================
+
+/gate/geometry/setMaterialDatabase           ../data/GateMaterials.db
+/gate/geometry/setMaterialDatabase           ../data/Materials.xml
+
+
+
+
+# WORLD
+/gate/world/setMaterial                      Water
+/gate/world/geometry/setXLength              1 m
+/gate/world/geometry/setYLength              1 m
+/gate/world/geometry/setZLength              2 m
+
+#=========================================================
+# PHANTOM
+#=========================================================
+
+/gate/world/daughters/name 					zubal
+/gate/world/daughters/insert 					regularMatrix
+/gate/zubal/geometry/insertReader 				interfile
+/gate/zubal/interfileReader/insertTranslator 		        range
+/gate/zubal/interfileReader/rangeTranslator/readTable 	       ../data/range.dat
+/gate/zubal/interfileReader/rangeTranslator/describe 	        3
+/gate/zubal/interfileReader/readFile 			       ./ZubalHeader.h33
+
+
+
+
+
+
+
+
+
+
+
+/gate/run/initialize

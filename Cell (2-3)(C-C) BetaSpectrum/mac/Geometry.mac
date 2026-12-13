@@ -1,0 +1,39 @@
+######################################################world geometry
+/gate/world/geometry/setXLength 100 um 
+/gate/world/geometry/setYLength 100 um
+/gate/world/geometry/setZLength 100 um
+/gate/world/setMaterial Vacuum
+/gate/world/vis/forceWireframe
+/gate/world/vis/setColor white
+/gate/world/vis/setVisible 1
+
+
+
+########################################################Cell 1 (Target volume)
+/gate/world/daughters/name targetVol0
+/gate/world/daughters/insert sphere 
+/gate/targetVol0/geometry/setRmin  0 mm
+/gate/targetVol0/geometry/setRmax  3 um
+/gate/targetVol0/geometry/setPhiStart 0. deg
+/gate/targetVol0/geometry/setDeltaPhi 360. deg
+/gate/targetVol0/setMaterial  G4_WATER
+/gate/targetVol0/vis/forceWireframe
+/gate/targetVol0/vis/setVisible 1
+/gate/targetVol0/vis/setColor red
+
+
+########################################################Cell 2
+/gate/world/daughters/name targetVol4
+/gate/world/daughters/insert sphere 
+/gate/targetVol4/geometry/setRmin  0 mm
+/gate/targetVol4/geometry/setRmax  3 um
+/gate/targetVol4/geometry/setPhiStart 0. deg
+/gate/targetVol4/geometry/setDeltaPhi 360. deg
+/gate/targetVol4/setMaterial  G4_WATER
+/gate/targetVol4/vis/forceWireframe
+/gate/targetVol4/vis/setVisible 1
+/gate/targetVol4/vis/setColor red
+/gate/targetVol4/placement/setTranslation 6.1 0 0 um
+
+
+

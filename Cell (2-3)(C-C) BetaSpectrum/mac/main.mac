@@ -1,0 +1,58 @@
+#-------------------oooooOOOOO00000OOOOOooooo---------------------#
+# Cell dosimetry
+# size 1
+# Lu-177
+#-------------------oooooOOOOO00000OOOOOooooo---------------------#
+
+#=====================================================
+# VERBOSE
+#=====================================================
+/control/execute verbose.mac
+
+#=====================================================
+# GEOMETRY
+#=====================================================
+/gate/geometry/setMaterialDatabase                 GateMaterials.db
+/gate/geometry/setMaterialDatabase                data/Materials.xml
+
+/control/execute     Geometry.mac
+
+#=====================================================
+# PHYSICS
+#=====================================================
+/gate/physics/addPhysicsList emDNAphysics
+
+#=====================================================
+# output
+#=====================================================
+/control/execute output.mac
+#=====================================================
+# INITIALISATION
+#=====================================================
+/gate/run/initialize
+
+#=====================================================
+# VISUALISATION
+#=====================================================
+#/control/execute visu.mac
+/vis/disable
+
+#=====================================================
+# BEAMS
+#=====================================================
+/control/execute   ../Source.mac
+
+#=====================================================
+# START BEAMS
+#=====================================================
+
+/gate/random/setEngineName MersenneTwister
+/gate/random/setEngineSeed auto
+
+################ 10'000'000 Primery ###########
+
+/gate/application/setTotalNumberOfPrimaries 10000000
+
+/gate/application/start
+
+

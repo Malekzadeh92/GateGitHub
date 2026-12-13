@@ -1,0 +1,99 @@
+#################################################################
+#
+# Example of hyperthermia therapy induced by gold nanoparticles
+# irradiated by photons
+# 
+##################################################################
+                                                       
+#=================================================================
+# VERBOSE
+#=================================================================
+/control/execute   verbose.mac
+
+#=================================================================
+# VISUALISATION
+#=================================================================
+#/control/execute vis.mac
+/vis/disable
+
+#=================================================================
+# W O R L D
+#=================================================================
+
+/gate/geometry/setMaterialDatabase    GateMaterials.db 
+/gate/geometry/setMaterialDatabase    Materials.xml
+
+/gate/world/geometry/setXLength       1 m
+/gate/world/geometry/setYLength       1 m
+/gate/world/geometry/setZLength       2 m
+/gate/world/setMaterial               Air
+
+#=================================================================
+# P H A N T O M : M O B Y
+#=================================================================
+/control/execute    phantom.mac
+
+#=================================================================
+# P H Y S I C S
+#=================================================================
+/gate/physics/addPhysicsList    emlivermore
+
+#=================================================================
+# INITIALISATION
+#=================================================================
+
+/gate/run/initialize
+
+
+#=================================================================
+# T H E R M A L   A C T O R
+#=================================================================
+
+/gate/zubal/attachVoxelPhantomSD
+/gate/zubal/addOutput doseOutput
+/gate/output/doseOutput/saveUncertainty                      true
+/gate/output/doseOutput/setFileName                          ../output/zubal.bin
+
+#/gate/output/allowNoOutput
+
+#=====================================================
+# DETECTORS
+#=====================================================
+
+/gate/actor/addActor                                              DoseActor  dose3D
+/gate/actor/dose3D/attachTo                                       zubal
+/gate/actor/dose3D/stepHitType                                    random
+/gate/actor/dose3D/setPosition                                    0 0 0 mm
+/gate/actor/dose3D/setVoxelSize                                   1.0 1.0 1.0 mm
+/gate/actor/dose3D/setSize                                        1 1 2 m
+/gate/actor/dose3D/enableEdep                                     true
+/gate/actor/dose3D/save                                           ../output/output.mhd
+#=================================================================
+# S O U R C E
+#=================================================================
+/control/execute source.mac
+
+#=================================================================
+# R A N D O M
+#=================================================================
+
+# Choose between: JamesRandom Ranluxconfus64 MersenneTwister
+#/gate/random/setEngineName MersenneTwister
+#/gate/random/setEngineSeed auto
+#/gate/random/setEngineSeed 666677
+#/gate/random/verbose 1
+
+#=================================================================
+# A C Q U I S I T I O N
+#=================================================================
+#####################################################33
+#### for 100'000'000 disintegration
+/gate/application/setTotalNumberOfPrimaries   100000000
+
+/gate/application/startDAQ
+
+
+
+
+
+
